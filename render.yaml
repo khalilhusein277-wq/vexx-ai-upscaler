@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: vexx-ai-upscaler
+    runtime: docker
+    plan: starter
+    healthCheckPath: /
+    disk:
+      name: vexx-data
+      mountPath: /app/data
+      sizeGB: 10
+    envVars:
+      - key: APP_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: BASE_URL
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_PRICE_ID
+        sync: false
+      - key: MAX_UPLOAD_MB
+        value: "500"
