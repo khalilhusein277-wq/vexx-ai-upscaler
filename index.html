@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020"><title>Vexx AI Upscaler</title>
+<link rel="manifest" href="/static/manifest.json">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f7f8ff;font-family:Inter,system-ui,-apple-system,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+.brand{display:flex;gap:11px;align-items:center;font-weight:800;letter-spacing:.5px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#8b5cf6,#4f46e5);display:grid;place-items:center;font-size:22px}
+.pill{font-size:11px;color:#c4b5fd;border:1px solid #55418c;padding:6px 10px;border-radius:30px}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.04;letter-spacing:-1.6px;margin:0 0 12px}.sub{color:#aab5d0;line-height:1.6;margin:0 0 25px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.stat,.panel,.premium{background:#151d32;border:1px solid #25304a;border-radius:19px;padding:17px}.muted{color:#9ba8c6;font-size:12px}.stat strong{display:block;font-size:20px;margin:5px 0}
+.panel{margin-top:16px}.panel h2{font-size:16px;margin:0 0 16px}.drop{border:1px dashed #596681;border-radius:15px;padding:25px 14px;text-align:center;background:#10182b}
+.drop input[type=file]{width:100%;margin-top:15px;color:#cbd5e1}.selectrow{display:flex;gap:8px;margin:12px 0 18px}.selectrow label{flex:1}.selectrow input{position:absolute;opacity:0}.selectrow span{display:block;text-align:center;padding:11px 6px;border:1px solid #3b4660;border-radius:12px;color:#cbd5e1;font-size:13px}.selectrow input:checked+span{background:#39256b;border-color:#9875ed;color:white}
+button,.btn{border:0;border-radius:13px;padding:14px 18px;background:linear-gradient(100deg,#8b5cf6,#5b4be7);color:white;font-weight:750;font-size:15px;width:100%;cursor:pointer;text-decoration:none;display:block;text-align:center}
+button:disabled{opacity:.5}.premium{margin-top:16px;background:linear-gradient(145deg,#211b42,#151d32);border-color:#5b478b}.price{font-size:31px;font-weight:850;margin:10px 0}.price small{font-size:13px;color:#aab5d0;font-weight:400}.features{color:#c7cde0;font-size:14px;line-height:2}.message{background:#422c16;color:#ffdfa7;padding:12px;border-radius:12px;margin:15px 0;font-size:14px}
+.auth{display:grid;grid-template-columns:1fr 1fr;gap:10px}.auth form{min-width:0}.auth input{width:100%;padding:11px;border:1px solid #3b4660;background:#0d1528;color:white;border-radius:10px;margin:5px 0 9px}.auth button{padding:11px;font-size:13px}.foot{text-align:center;color:#71809f;font-size:11px;margin-top:28px}
+@media(max-width:480px){.auth{grid-template-columns:1fr}.wrap{padding-top:16px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">✦</div><div>VEXX AI <div class="muted">VIDEO UPSCALER</div></div></div><div class="pill">WEB APP</div></header>
+<h1>Deine Videos.<br>In neuer Qualität.</h1><p class="sub">Vergrößere deine Videos und bringe sie auf bis zu 4K.</p>
+<div class="stats"><div class="stat"><div class="muted">Dein Konto</div><strong>__STATUS__</strong><div class="muted">__EMAIL__</div></div><div class="stat"><div class="muted">Gratisvideos übrig</div><strong>__REMAINING__</strong><div class="muted">pro Konto</div></div></div>
+<div class="message" id="msg" style="display:block">__MESSAGE__</div>
+<section class="panel"><h2>① Video auswählen</h2><form action="/upload" method="post" enctype="multipart/form-data">
+<div class="drop"><div style="font-size:34px">🎬</div><strong>Wähle dein Video</strong><div class="muted">MP4, MOV, M4V oder WebM</div><input type="file" name="video" accept="video/mp4,video/quicktime,video/webm,.m4v" required></div>
+<h2 style="margin-top:22px">② Auflösung auswählen</h2><div class="selectrow">
+<label><input type="radio" name="resolution" value="1080p"><span>1080p</span></label>
+<label><input type="radio" name="resolution" value="2K"><span>2K</span></label>
+<label><input type="radio" name="resolution" value="4K" checked><span>4K</span></label></div>
+<button type="submit">✦ Video verbessern</button></form></section>
+<section class="premium"><div class="pill">PREMIUM</div><div class="price">2,99 € <small>/ Monat</small></div><div class="features">✓ Mehr Verarbeitung<br>✓ Eigenes Benutzerkonto<br>✓ Premium-Funktionen</div>
+<form action="/create-checkout" method="post" style="margin-top:14px"><button type="submit">Premium freischalten</button></form><div class="muted" style="margin-top:9px">Zahlung wird erst nach Stripe-Einrichtung aktiviert.</div></section>
+<section class="panel"><h2>Dein Zugang</h2><div class="muted">__AUTH_TEXT__</div><div class="auth" style="margin-top:12px">
+<form action="/register" method="post"><strong>Konto erstellen</strong><input name="email" type="email" placeholder="E-Mail" required><input name="password" type="password" placeholder="Passwort (mind. 10 Zeichen)" minlength="10" required><button>Registrieren</button></form>
+<form action="/login" method="post"><strong>Anmelden</strong><input name="email" type="email" placeholder="E-Mail" required><input name="password" type="password" placeholder="Passwort" required><button>Anmelden</button></form></div>
+<form action="/logout" method="post" style="margin-top:12px"><button style="background:#29334b">Abmelden</button></form>
+</section>
+<div style="text-align:center;margin-top:15px"> <a href="/admin" style="color:#b9a2ff;font-size:13px">Admin-Bereich</a></div>
+<div class="foot">VEXX AI UPSCALER · Prototyp · Datenschutz und Impressum vor öffentlichem Start ergänzen</div>
+</main><script>
+const msg=document.getElementById('msg'); if(!msg.textContent.trim())msg.style.display='none';
+</script></body></html>
